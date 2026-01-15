@@ -5,16 +5,18 @@ plugins {
 
 android {
   namespace = "com.animals.safety"
-  compileSdk = 34
-  
+  compileSdk = 35
+
   defaultConfig {
+
     applicationId = "com.animals.safety"
-    minSdk = 24
+    minSdk = 34
     targetSdk = 34
     versionCode = 1
     versionName = "1.0"
     
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    
   }
   
   buildTypes {
@@ -42,13 +44,13 @@ android {
 }
 
 dependencies {
-  implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.0"))
-
   implementation(platform("androidx.compose:compose-bom:2024.02.00"))
   implementation("androidx.compose.ui:ui")
   implementation("androidx.compose.ui:ui-graphics")
   implementation("androidx.compose.ui:ui-tooling-preview")
   implementation("androidx.compose.material3:material3")
+  implementation("androidx.compose.foundation:foundation-layout")
+  implementation("androidx.vectordrawable:vectordrawable-animated:1.1.0")
   debugImplementation("androidx.compose.ui:ui-tooling")
   debugImplementation("androidx.compose.ui:ui-test-manifest")
 
