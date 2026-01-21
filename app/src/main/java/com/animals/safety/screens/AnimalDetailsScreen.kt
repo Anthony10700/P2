@@ -64,82 +64,65 @@ fun AnimalDetailsScreen(
     )
   }
 }
-private val breedImages = mapOf(
-    Breed.CAT to R.drawable.img_cat,
-    Breed.DOG to R.drawable.img_dog,
-    Breed.LAMA to R.drawable.img_lama,
-    Breed.COW to R.drawable.img_cow,
-)
+
 @Composable
 private fun AnimalDetails(
   modifier: Modifier = Modifier,
   animal: Animal,
 ){
-    val imageRes = breedImages[animal.breed] ?: R.drawable.ic_launcher_background
+    val imageRes = animal.breed.cover
 
     Column(
         modifier = modifier){
-        Box(
+
+        Image(
+            contentScale = ContentScale.Crop,
+            painter = painterResource(id = imageRes),
+            contentDescription = stringResource(id = R.string.contentDescription_avatar),
             modifier = Modifier
                 .fillMaxWidth()
-        ){
-            Image(
-                contentScale = ContentScale.Crop,
-                painter = painterResource(id = imageRes),
-                contentDescription = stringResource(id = R.string.contentDescription_avatar),
+                .padding(0.dp)
+        )
+
+
+        Column() {
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .align(Alignment.CenterStart)
-                    .padding(0.dp)
+
+            ) {
+                AnimalAttrItem(
+                    modifier = Modifier.weight(1f),
+                    iconResId = R.drawable.ic_age,
+                    contentDescription = stringResource(id = R.string.information),
+                    label = stringResource(id = R.string.value_age, animal.age)
+                )
+                AnimalAttrItem(
+                    modifier = Modifier.weight(1f),
+                    iconResId = R.drawable.ic_weight,
+                    contentDescription = stringResource(id = R.string.breed_cat),
+                    label = stringResource(id = R.string.value_weight, animal.weight)
+                )
 
 
-            )
-        }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(color = boxBackgroundColor)
-                .padding(10.dp)
-        ){
-            Column() {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .align(Alignment.CenterHorizontally)
-
-                ) {
-                    AnimalAttrItem(
-                        modifier = Modifier.weight(1f),
-                        iconResId = R.drawable.ic_age,
-                        contentDescription = stringResource(id = R.string.information),
-                        label = stringResource(id = R.string.value_age, animal.age)
-                    )
-                    AnimalAttrItem(
-                        modifier = Modifier.weight(1f),
-                        iconResId = R.drawable.ic_weight,
-                        contentDescription = stringResource(id = R.string.breed_cat),
-                        label = stringResource(id = R.string.value_weight, animal.weight)
-                    )
-
-
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-
-                ) {
-                    AnimalAttrItem(
-                        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                        iconResId = R.drawable.ic_height,
-                        contentDescription = stringResource(id = R.string.breed_cat),
-                        label = stringResource(id = R.string.value_height, animal.height)
-                    )
-
-
-                }
             }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
 
+            ) {
+                AnimalAttrItem(
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                    iconResId = R.drawable.ic_height,
+                    contentDescription = stringResource(id = R.string.breed_cat),
+                    label = stringResource(id = R.string.value_height, animal.height)
+                )
+
+
+            }
         }
+
+
     }
 }
 

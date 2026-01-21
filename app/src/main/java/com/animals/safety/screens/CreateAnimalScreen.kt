@@ -271,6 +271,7 @@ private fun CreateAnimal(
       )
 
       OutlinedTextField(
+          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
           value = weight,
           onValueChange = onWeightChanged,
           label = { Text(stringResource(id = R.string.hint_weight)) },
@@ -278,6 +279,7 @@ private fun CreateAnimal(
           singleLine = true
       )
       OutlinedTextField(
+          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
           value = height,
           onValueChange = onHeightChanged,
           label = { Text(stringResource(id = R.string.hint_height)) },

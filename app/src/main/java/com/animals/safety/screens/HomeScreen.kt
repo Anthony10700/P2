@@ -101,87 +101,62 @@ private fun HomeList(
 
 
 
-private val breedImages = mapOf(
-    Breed.CAT to R.drawable.img_cat,
-    Breed.DOG to R.drawable.img_dog,
-    Breed.LAMA to R.drawable.img_lama,
-    Breed.COW to R.drawable.img_cow,
-)
+
 @Composable
 private fun HomeCell(
   animal: Animal,
   onAnimalClick: (Animal) -> Unit,
 ) {
-    val context = LocalContext.current.resources.getIdentifier(
-        "img_" + animal.breed.name.lowercase(),
-        "drawable",
-        LocalContext.current.packageName
-    )
-    val imageRes = breedImages[animal.breed] ?: R.drawable.ic_launcher_background
+
+    val imageRes = animal.breed.cover
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .background(color = boxBackgroundColor)
+            .clickable {
+                onAnimalClick(animal)
+            }
 
     ) {
 
-        Box(
 
+        Image(
+            painter = painterResource(id = imageRes),
+            contentDescription = stringResource(id = animal.breed.translatedName),
             modifier = Modifier
-                .height(120.dp)
-                .clickable {
-                    onAnimalClick(animal)
-                }
-
-                .align(Alignment.CenterVertically)
+                .size(120.dp)
+                .padding(10.dp)
+        )
 
 
-        ){
-            Image(
-                painter = painterResource(id = imageRes),
-                contentDescription = stringResource(id = R.string.breed_cat),
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .size(120.dp)
-                    .padding(10.dp).align(Alignment.CenterStart)
-            )
-
-        }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(10.dp)
         ){
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 10.dp, bottom = 10.dp)
-            ){
-                Text(
-                    text = animal.name,
-                    modifier = Modifier.align(Alignment.CenterStart)
-                )
 
-            }
-            Box(
+            Text(
+                text = animal.name,
+                modifier = Modifier
+                    .padding(bottom = 10.dp)
+            )
+
+
+            Text(
+                text = stringResource(
+                    id = R.string.information,
+                    animal.breed.toString(),
+                    animal.age,
+                    animal.weight,
+                    animal.height
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 10.dp)
-            ){
+            )
 
-                Text(
-                    text = stringResource(
-                        id = R.string.information,
-                        animal.breed.toString(),
-                        animal.age,
-                        animal.weight,
-                        animal.height
-                    ),
-                    modifier = Modifier.align(Alignment.CenterStart)
-                )
 
-            }
         }
 
 
